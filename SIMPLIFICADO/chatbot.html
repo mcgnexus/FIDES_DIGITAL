@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asistente IA - FidesDigital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Lora:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --fides-purple: #3A246B;
+            --fides-gold: #C79B36;
+            --fides-gold-dark: #a97d24;
+            --fides-cream: #F8F7F2;
+            --fides-text: #333333;
+        }
+        body {
+            font-family: 'Lato', sans-serif;
+            color: var(--fides-text);
+        }
+        h1, h2, h3 {
+            font-family: 'Lora', serif;
+        }
+    </style>
+</head>
+<body class="bg-[#F8F7F2] flex flex-col min-h-screen">
+
+    <header class="bg-[#3A246B] text-white shadow-md">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-serif font-bold">FidesDigital</a>
+            <a href="index.html" class="bg-[#C79B36] text-white font-bold py-2 px-4 rounded-lg hover:bg-yellow-500 transition-all">
+                Volver al Portal
+            </a>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto p-4 md:p-8 flex flex-col">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-[#3A246B]">Asistente Virtual FidesDigital</h1>
+            <p class="text-[#333333]">Realiza tu consulta. Estoy aquí para ayudarte.</p>
+        </div>
+        
+        <!-- Dify Chatbot Embed Area -->
+        <div class="bg-white rounded-lg shadow-xl flex-grow w-full h-full min-h-[60vh]">
+            <iframe 
+                src="https://udify.app/chat/K4YpWObY8nOQ1bXI" 
+                style="width: 100%; height: 100%; min-height: 700px" 
+                frameborder="0" 
+                allow="microphone">
+            </iframe>
+        </div>
+        <!-- End Dify Chatbot Embed Area -->
+
+    </main>
+    
+    <footer class="bg-[#3A246B] text-white py-6">
+        <div class="container mx-auto px-6 text-center text-sm opacity-70">
+            &copy; 2024 FidesDigital. Todos los derechos reservados.
+        </div>
+    </footer>
+
+</body>
+</html>

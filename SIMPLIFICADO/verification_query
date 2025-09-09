@@ -1,0 +1,12 @@
+-- Verificar que la tabla existe
+SELECT * FROM public.profiles LIMIT 5;
+
+-- Verificar que las políticas están activas
+SELECT schemaname, tablename, policyname 
+FROM pg_policies 
+WHERE tablename = 'profiles';
+
+-- Verificar que el trigger existe
+SELECT trigger_name, event_manipulation, event_object_table 
+FROM information_schema.triggers 
+WHERE trigger_name = 'on_auth_user_created';

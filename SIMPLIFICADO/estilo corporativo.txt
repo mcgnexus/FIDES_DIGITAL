@@ -1,0 +1,35 @@
+La aplicación Fides_Digital se ha diseñado con una interfaz que busca ser limpia, profesional y fácil de usar, utilizando colores corporativos de manera estratégica para reforzar la identidad de la marca y garantizar una experiencia de usuario fluida y coherente.
+A continuación, se detalla la descripción de los colores corporativos, su composición (códigos hexadecimales) y las fuentes que los mencionan, así como su aplicación en las diferentes partes de la interfaz:
+1. Colores Corporativos Principales y su Composición:
+Los documentos identifican consistentemente tres colores corporativos clave, aunque los códigos hexadecimales para el azul/púrpura y el oro/dorado presentan algunas variaciones entre las diferentes guías de desarrollo:
+• Azul Oscuro / Púrpura:
+    ◦ #1A0D4E: Mencionado como "Azul oscuro (o similar)". Se utiliza para el texto de un título descriptivo como "Asistente Virtual".
+    ◦ #4A148C: Utilizado para el fondo del encabezado (HeaderContainer), para el color del texto del botón principal "Acceder al Asistente" o "Iniciar Asistente", así como para el texto de botones secundarios y el fondo del botón "Volver" en la pantalla del chatbot.
+    ◦ #3A246B: Denominado "Morado Fides", es el color de fondo para el botón de acción principal "Iniciar Asistente" y también para el texto de ayuda u opcional en la pantalla principal.
+    ◦ #3F1F9F: Identificado como "Púrpura", se usa para el texto en la pantalla de bienvenida (Splash), el texto en la ListView de la pantalla principal (Home), los textos de las pantallas "Acerca de", "Cómo usar" y "Contacto", y el color de los divisores en la ListView.
+• Oro / Dorado:
+    ◦ #C79B36: Mencionado como "Oro (o similar)", es el color de fondo del botón para abrir el chatbot ("Acceder al Chatbot").
+    ◦ #D4AF37: Utilizado como el color de fondo del botón principal "Acceder al Asistente" en una de las configuraciones.
+    ◦ #C7A248: Denominado "Dorado Digital", es el color del texto para el botón de acción principal "Iniciar Asistente".
+    ◦ #BF8B2E: Identificado como "Dorado", se usa como color de fondo para una barra superior opcional en la pantalla Home y en pantallas secundarias, así como para el color de los divisores en el ListView.
+• Blanco:
+    ◦ #FFFFFF: Es el color más consistente entre todas las fuentes. Se utiliza ampliamente para:
+        ▪ El fondo de la pantalla principal (Screen1 o Home).
+        ▪ El texto del botón principal "Acceder al Chatbot".
+        ▪ El texto del título en el encabezado (TituloLabel).
+        ▪ El fondo de la pantalla del chatbot (ChatbotScreen).
+        ▪ El texto del botón "Volver".
+        ▪ Los bordes o separadores de elementos si es necesario.
+        ▪ El fondo de la pantalla de bienvenida (Splash).
+        ▪ El texto de una barra superior opcional en la pantalla Home y pantallas secundarias.
+• Otros Colores Específicos:
+    ◦ #FAFAFA: Sugerido como color de fondo para la pantalla principal (Screen1).
+    ◦ #F8F7F2: Designado como "Tu color crema de fondo" para la pantalla principal, buscando una experiencia inmersiva y a pantalla completa.
+    ◦ #757575: Utilizado para el texto del pie de página (FooterLabel).
+2. Aplicación y Filosofía de Diseño:
+La aplicación de estos colores se rige por la "Filosofía del Diseño Propuesto", que busca el minimalismo y el enfoque para invitar al usuario a iniciar el asistente, al tiempo que refuerza la identidad de marca Fides_Digital.
+• Pantalla Principal (Screen1 / Home): El fondo puede ser blanco (#FFFFFF) o un tono crema (#FAFAFA, #F8F7F2). El encabezado (HeaderContainer) tiene un fondo púrpura (#4A148C) con texto blanco (#FFFFFF) para el título. El botón principal "Acceder al Chatbot" o "Iniciar Asistente" destaca con un fondo dorado (#C79B36, #D4AF37, #3A246B) y texto en blanco (#FFFFFF) o púrpura/dorado (#4A148C, #C7A248), aprovechando el contraste para guiar la vista del usuario. Los botones secundarios pueden tener texto púrpura (#4A148C). El pie de página utiliza un gris (#757575) para el texto. La ListView en la pantalla "Home" utiliza texto púrpura (#3F1F9F) y divisores dorados (#BF8B2E).
+• Pantalla de Bienvenida (Splash): El fondo es blanco (#FFFFFF) con el texto "Fides_IA" en púrpura (#3F1F9F).
+• Pantalla del Chatbot (ChatbotScreen): El fondo es blanco (#FFFFFF). El botón "Volver" presenta un fondo púrpura (#4A148C) y texto blanco (#FFFFFF).
+• Pantallas Secundarias (AcercaDe, ComoUsar, Contacto): Generalmente tienen un fondo blanco (#FFFFFF). Pueden incluir una barra superior opcional con fondo dorado (#BF8B2E) y texto blanco (#FFFFFF), mientras que el contenido principal se muestra en texto púrpura (#3F1F9F).
+La coherencia en el uso de estos colores y la elección de contrastes adecuados, como el oro sobre blanco, son elementos clave para una interfaz atractiva y funcional que refuerce la marca Fides_Digital.

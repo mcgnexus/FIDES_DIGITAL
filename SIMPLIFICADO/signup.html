@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registrarse — Fides Digital</title>
+  <meta name="description" content="Crea una cuenta en Fides Digital." />
+  <!-- Supabase -->
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase-config.js"></script>
+  <!-- Tailwind & Fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { 'fides-purple': '#5B3C88', 'fides-purple-dark': '#432B66', 'fides-gold': '#C79B36', 'fides-gold-dark': '#9E7A29', 'fides-bg': '#F7F5FB', 'fides-text': '#1F2330' },
+          fontFamily: { display: ["Inter", "system-ui"], body: ["Inter", "system-ui"] },
+          boxShadow: { soft: '0 10px 30px rgba(0,0,0,0.08)' }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-fides-bg font-body text-fides-text">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-gray-200/80">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between">
+        <div class="flex-shrink-0">
+          <a href="index.html" class="text-2xl font-bold text-fides-purple">FidesDigital</a>
+        </div>
+        <div class="hidden md:block">
+          <div class="ml-10 flex items-baseline space-x-4">
+            <a href="index.html#features" class="px-3 py-2 text-sm font-medium hover:text-fides-purple">Funcionalidades</a>
+            <a href="index.html#pricing" class="px-3 py-2 text-sm font-medium hover:text-fides-purple">Precios</a>
+            <a href="index.html#contact" class="px-3 py-2 text-sm font-medium hover:text-fides-purple">Contacto</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Signup Form -->
+  <main class="py-20">
+    <div class="mx-auto max-w-md px-4">
+      <h1 class="text-3xl font-extrabold text-center">Crear Cuenta</h1>
+      <p class="mt-2 text-center text-gray-600">Únete a Fides Digital para acceder a todas las herramientas.</p>
+      <form id="signup-form" class="mt-8 space-y-6">
+        <div>
+          <label for="full_name" class="text-sm font-medium">Nombre Completo</label>
+          <input id="full_name" name="full_name" type="text" required class="mt-1 w-full rounded-xl border border-gray-300 bg-white px-4 py-2 focus:outline-none focus:ring-2 focus:ring-fides-purple" placeholder="Tu nombre completo">
+        </div>
+        <div>
+          <label for="email" class="text-sm font-medium">Email</label>
+          <input id="email" name="email" type="email" required class="mt-1 w-full rounded-xl border border-gray-300 bg-white px-4 py-2 focus:outline-none focus:ring-2 focus:ring-fides-purple" placeholder="tu@email.com">
+        </div>
+        <div>
+          <label for="password" class="text-sm font-medium">Contraseña</label>
+          <input id="password" name="password" type="password" required class="mt-1 w-full rounded-xl border border-gray-300 bg-white px-4 py-2 focus:outline-none focus:ring-2 focus:ring-fides-purple" placeholder="Mínimo 6 caracteres">
+        </div>
+        <button type="submit" class="w-full rounded-xl bg-fides-purple px-6 py-3 font-semibold text-white hover:bg-fides-purple-dark transition">Crear Cuenta</button>
+        <div id="error-message" class="hidden text-center text-red-600 text-sm"></div>
+        <div id="success-message" class="hidden text-center text-green-600 text-sm">¡Registro exitoso! Revisa tu email para confirmar tu cuenta.</div>
+      </form>
+      <p class="mt-6 text-center text-sm">¿Ya tienes cuenta? <a href="login.html" class="font-medium text-fides-purple hover:underline">Inicia sesión aquí</a>.</p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-fides-purple text-white py-8">
+    <div class="container mx-auto px-6">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="text-center md:text-left mb-4 md:mb-0">
+          <p class="text-sm opacity-70">&copy; <span id="current-year"></span> FidesDigital. Todos los derechos reservados.</p>
+        </div>
+        <div class="flex space-x-6 text-sm">
+          <a href="pages/privacidad.html" class="hover:text-fides-purple">Privacidad</a>
+          <a href="pages/cookies.html" class="hover:text-fides-purple">Cookies</a>
+          <a href="pages/contacto.html" class="hover:text-fides-purple">Contacto</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>document.getElementById('current-year').textContent = new Date().getFullYear();</script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>

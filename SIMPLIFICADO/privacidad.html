@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidad - FidesDigital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fides-purple': '#5B3C88',
+                        'fides-purple-dark': '#432B66',
+                        'fides-gold': '#C79B36',
+                        'fides-gold-dark': '#9E7A29',
+                        'fides-bg': '#F7F5FB',
+                        'fides-text': '#1F2330'
+                    },
+                    fontFamily: {
+                        body: ["Inter", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Arial", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-fides-bg text-fides-text font-body">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-gray-200">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex h-16 items-center justify-between">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-fides-purple text-white">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 1 0 6.32 12.9L21 21l-6.1-2.68A8 8 0 0 0 12 2zm1 4v2h2v2h-2v2h-2v-2H9V8h2V6h2z"/></svg>
+                    </span>
+                    <span class="text-lg font-bold tracking-tight">Fides <span class="text-fides-purple">Digital</span></span>
+                </a>
+                <a href="index.html" class="inline-flex items-center justify-center rounded-xl bg-fides-gold px-4 py-2 text-sm font-semibold text-fides-text hover:bg-fides-gold-dark transition">Volver al Inicio</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12">
+        <div class="bg-white rounded-2xl shadow-lg p-8">
+            <h1 class="text-3xl font-bold text-fides-purple mb-6">Política de Privacidad</h1>
+            <p class="text-gray-600 mb-8">Última actualización: <span id="last-updated"></span></p>
+
+            <div class="prose prose-lg max-w-none">
+                <h2 class="text-2xl font-semibold text-fides-text mt-8 mb-4">1. Información que recopilamos</h2>
+                <p class="mb-4">En FidesDigital recopilamos la siguiente información:</p>
+                <ul class="list-disc pl-6 mb-6">
+                    <li><strong>Información de contacto:</strong> Nombre y dirección de correo electrónico cuando nos contactas a través de nuestros formularios.</li>
+                    <li><strong>Información de uso:</strong> Datos sobre cómo utilizas nuestro asistente IA, incluyendo consultas realizadas y patrones de uso.</li>
+                    <li><strong>Información técnica:</strong> Dirección IP, tipo de navegador, y datos de navegación para mejorar nuestros servicios.</li>
+                </ul>
+
+                <h2 class="text-2xl font-semibold text-fides-text mt-8 mb-4">2. Cómo utilizamos tu información</h2>
+                <p class="mb-4">Utilizamos la información recopilada para:</p>
+                <ul class="list-disc pl-6 mb-6">
+                    <li>Proporcionar y mejorar nuestros servicios de asistente IA</li>
+                    <li>Responder a tus consultas y solicitudes de soporte</li>
+                    <li>Enviar comunicaciones relacionadas con el servicio</li>
+                    <li>Cumplir con obligaciones legales y reglamentarias</li>
+                </ul>
+
+                <h2 class="text-2xl font-semibold text-fides-text mt-8 mb-4">3. Base legal para el tratamiento (RGPD)</h2>
+                <p class="mb-4">Procesamos tus datos personales basándonos en:</p>
+                <ul class="list-disc pl-6 mb-6">
+                    <li><strong>Consentimiento:</strong> Cuando nos das tu consentimiento explícito</li>
+                    <li><strong>Ejecución de contrato:</strong> Para proporcionar los servicios solicitados</li>
+                    <li><strong>Interés legítimo:</strong> Para mejorar nuestros servicios y comunicarnos contigo</li>
+                </ul>
+
+                <h2 class="text-2xl font-semibold text-fides-text mt-8 mb-4">4. Compartir información</h2>
+                <p class="mb-6">No vendemos, alquilamos ni compartimos tu información personal con terceros, excepto en los siguientes casos:</p>
+                <ul class="list-disc pl-6 mb-6">
+                    <li>Con tu consentimiento explícito</li>
+                    <li>Para cumplir con obligaciones legales</li>
+                    <li>Con proveedores de servicios que nos ayudan a operar nuestra plataforma (bajo estrictos acuerdos de confidencialidad)</li>
+                </ul>
+
+                <h2 class="text-2xl font-semibold text-fides-text mt-8 mb-4">5. Tus derechos (RGPD)</h2>
+                <p class="mb-4">Bajo el RGPD, tienes los siguientes derechos:</p>
+                <ul class="list-disc pl-6 mb-6">
+                    <li><strong>Acceso:</strong> Solicitar una copia de tus datos personales</li>
+                    <li><strong>Rectificación:</strong> Corregir datos inexactos o incompletos</li>
+                    <li><strong>Supresión:</strong> Solicitar la eliminación de tus datos</li>
+                    <li><strong>Limitación:</strong> Restringir el procesamiento de tus datos</li>
+                    <li><strong>Portabilidad:</strong> Recibir tus datos en un formato estructurado</li>
+                    <li><strong>Oposición:</strong> Oponerte al procesamiento de tus datos</li>
+                </ul>
+
+                <h2 class="text-2xl font-semibold text-fides-text mt-8 mb-4">6. Seguridad de los datos</h2>
+                <p class="mb-6">Implementamos medidas técnicas y organizativas apropiadas para proteger tus datos personales contra acceso no autorizado, alteración, divulgación o destrucción.</p>
+
+                <h2 class="text-2xl font-semibold text-fides-text mt-8 mb-4">7. Retención de datos</h2>
+                <p class="mb-6">Conservamos tus datos personales solo durante el tiempo necesario para cumplir con los propósitos para los que fueron recopilados, o según lo requiera la ley.</p>
+
+                <h2 class="text-2xl font-semibold text-fides-text mt-8 mb-4">8. Contacto</h2>
+                <p class="mb-4">Para ejercer tus derechos o si tienes preguntas sobre esta política, contáctanos:</p>
+                <ul class="list-none mb-6">
+                    <li><strong>Email:</strong> fidesdigit@gmail.com</li>
+                    <li><strong>Responsable del tratamiento:</strong> FidesDigital</li>
+                </ul>
+
+                <h2 class="text-2xl font-semibold text-fides-text mt-8 mb-4">9. Cambios en esta política</h2>
+                <p class="mb-6">Podemos actualizar esta política de privacidad ocasionalmente. Te notificaremos sobre cambios significativos publicando la nueva política en nuestro sitio web.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-200 bg-white">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
+            <div class="text-center text-sm text-gray-600">
+                © <span id="year"></span> Fides Digital. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+        document.getElementById('last-updated').textContent = new Date().toLocaleDateString('es-ES');
+    </script>
+</body>
+</html>

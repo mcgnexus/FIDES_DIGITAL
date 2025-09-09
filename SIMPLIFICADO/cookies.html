@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Cookies - FidesDigital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fides-purple': '#5B3C88',
+                        'fides-purple-dark': '#432B66',
+                        'fides-gold': '#C79B36',
+                        'fides-gold-dark': '#9E7A29',
+                        'fides-bg': '#F7F5FB',
+                        'fides-text': '#1F2330'
+                    },
+                    fontFamily: {
+                        body: ["Inter", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Arial", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-fides-bg text-fides-text font-body">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-gray-200">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex h-16 items-center justify-between">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-fides-purple text-white">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 1 0 6.32 12.9L21 21l-6.1-2.68A8 8 0 0 0 12 2zm1 4v2h2v2h-2v2h-2v-2H9V8h2V6h2z"/></svg>
+                    </span>
+                    <span class="text-lg font-bold tracking-tight">Fides <span class="text-fides-purple">Digital</span></span>
+                </a>
+                <a href="index.html" class="inline-flex items-center justify-center rounded-xl bg-fides-gold px-4 py-2 text-sm font-semibold text-fides-text hover:bg-fides-gold-dark transition">Volver al Inicio</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12">
+        <div class="bg-white rounded-2xl shadow-lg p-8">
+            <h1 class="text-3xl font-bold text-fides-purple mb-6">Política de Cookies</h1>
+            <p class="text-gray-600 mb-8">Última actualización: <span id="last-updated"></span></p>
+
+            <div class="prose prose-lg max-w-none">
+                <h2 class="text-2xl font-semibold text-fides-text mt-8 mb-4">¿Qué son las cookies?</h2>
+                <p class="mb-6">Las cookies son pequeños archivos de texto que se almacenan en tu dispositivo cuando visitas un sitio web. Nos ayudan a mejorar tu experiencia de navegación y a proporcionar funcionalidades personalizadas.</p>
+
+                <h2 class="text-2xl font-semibold text-fides-text mt-8 mb-4">Tipos de cookies que utilizamos</h2>
+                
+                <h3 class="text-xl font-semibold text-fides-text mt-6 mb-3">Cookies esenciales</h3>
+                <p class="mb-4">Estas cookies son necesarias para el funcionamiento básico del sitio web:</p>
+                <ul class="list-disc pl-6 mb-6">
+                    <li><strong>Cookies de sesión:</strong> Mantienen tu sesión activa mientras navegas</li>
+                    <li><strong>Cookies de seguridad:</strong> Protegen contra ataques maliciosos</li>
+                    <li><strong>Cookies de funcionalidad:</strong> Recuerdan tus preferencias de idioma y configuración</li>
+                </ul>
+
+                <h3 class="text-xl font-semibold text-fides-text mt-6 mb-3">Cookies de rendimiento</h3>
+                <p class="mb-4">Nos ayudan a entender cómo los usuarios interactúan con nuestro sitio:</p>
+                <ul class="list-disc pl-6 mb-6">
+                    <li><strong>Cookies analíticas:</strong> Recopilan información sobre el uso del sitio</li>
+                    <li><strong>Cookies de optimización:</strong> Nos permiten mejorar la funcionalidad del sitio</li>
+                </ul>
+
+                <h3 class="text-xl font-semibold text-fides-text mt-6 mb-3">Cookies de terceros</h3>
+                <p class="mb-4">Algunos servicios externos pueden establecer cookies:</p>
+                <ul class="list-disc pl-6 mb-6">
+                    <li><strong>Google Fonts:</strong> Para cargar fuentes web</li>
+                    <li><strong>CDN de Tailwind:</strong> Para estilos CSS</li>
+                    <li><strong>EmailJS:</strong> Para el funcionamiento del formulario de contacto</li>
+                </ul>
+
+                <h2 class="text-2xl font-semibold text-fides-text mt-8 mb-4">Gestión de cookies</h2>
+                <p class="mb-4">Puedes controlar y gestionar las cookies de varias maneras:</p>
+                
+                <h3 class="text-xl font-semibold text-fides-text mt-6 mb-3">Configuración del navegador</h3>
+                <p class="mb-4">La mayoría de navegadores te permiten:</p>
+                <ul class="list-disc pl-6 mb-6">
+                    <li>Ver qué cookies están almacenadas</li>
+                    <li>Eliminar cookies individualmente o todas a la vez</li>
+                    <li>Bloquear cookies de sitios específicos</li>
+                    <li>Bloquear cookies de terceros</li>
+                    <li>Eliminar todas las cookies al cerrar el navegador</li>
+                </ul>
+
+                <h3 class="text-xl font-semibold text-fides-text mt-6 mb-3">Enlaces de configuración por navegador</h3>
+                <ul class="list-disc pl-6 mb-6">
+                    <li><a href="https://support.google.com/chrome/answer/95647" class="text-fides-purple hover:underline" target="_blank">Google Chrome</a></li>
+                    <li><a href="https://support.mozilla.org/es/kb/habilitar-y-deshabilitar-cookies-sitios-web-rastrear-preferencias" class="text-fides-purple hover:underline" target="_blank">Mozilla Firefox</a></li>
+                    <li><a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" class="text-fides-purple hover:underline" target="_blank">Safari</a></li>
+                    <li><a href="https://support.microsoft.com/es-es/microsoft-edge/eliminar-las-cookies-en-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" class="text-fides-purple hover:underline" target="_blank">Microsoft Edge</a></li>
+                </ul>
+
+                <h2 class="text-2xl font-semibold text-fides-text mt-8 mb-4">Consecuencias de deshabilitar cookies</h2>
+                <p class="mb-6">Si deshabilitas las cookies, algunas funcionalidades del sitio pueden no funcionar correctamente:</p>
+                <ul class="list-disc pl-6 mb-6">
+                    <li>Pérdida de preferencias personalizadas</li>
+                    <li>Necesidad de volver a introducir información en cada visita</li>
+                    <li>Posible degradación de la experiencia de usuario</li>
+                </ul>
+
+                <h2 class="text-2xl font-semibold text-fides-text mt-8 mb-4">Consentimiento</h2>
+                <p class="mb-6">Al continuar navegando en nuestro sitio web, consientes el uso de cookies de acuerdo con esta política. Puedes retirar tu consentimiento en cualquier momento modificando la configuración de tu navegador.</p>
+
+                <h2 class="text-2xl font-semibold text-fides-text mt-8 mb-4">Contacto</h2>
+                <p class="mb-4">Si tienes preguntas sobre nuestra política de cookies, contáctanos:</p>
+                <ul class="list-none mb-6">
+                    <li><strong>Email:</strong> fidesdigit@gmail.com</li>
+                </ul>
+
+                <h2 class="text-2xl font-semibold text-fides-text mt-8 mb-4">Actualizaciones</h2>
+                <p class="mb-6">Esta política de cookies puede actualizarse ocasionalmente para reflejar cambios en nuestras prácticas o por razones legales. Te recomendamos revisar esta página periódicamente.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-200 bg-white">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
+            <div class="text-center text-sm text-gray-600">
+                © <span id="year"></span> Fides Digital. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+        document.getElementById('last-updated').textContent = new Date().toLocaleDateString('es-ES');
+    </script>
+</body>
+</html>

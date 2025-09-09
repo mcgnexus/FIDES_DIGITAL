@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - FidesDigital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- EmailJS -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fides-purple': '#5B3C88',
+                        'fides-purple-dark': '#432B66',
+                        'fides-gold': '#C79B36',
+                        'fides-gold-dark': '#9E7A29',
+                        'fides-bg': '#F7F5FB',
+                        'fides-text': '#1F2330'
+                    },
+                    fontFamily: {
+                        body: ["Inter", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Arial", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .success-message {
+            background-color: #10b981;
+            color: white;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            margin-top: 1rem;
+            display: none;
+        }
+        .error-message {
+            background-color: #ef4444;
+            color: white;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            margin-top: 1rem;
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-fides-bg text-fides-text font-body">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-gray-200">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex h-16 items-center justify-between">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-fides-purple text-white">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 1 0 6.32 12.9L21 21l-6.1-2.68A8 8 0 0 0 12 2zm1 4v2h2v2h-2v2h-2v-2H9V8h2V6h2z"/></svg>
+                    </span>
+                    <span class="text-lg font-bold tracking-tight">Fides <span class="text-fides-purple">Digital</span></span>
+                </a>
+                <div class="flex items-center gap-3">
+                    <a href="chatbot.html" class="inline-flex items-center justify-center rounded-xl border border-fides-purple/20 px-4 py-2 text-sm font-semibold text-fides-purple hover:bg-fides-purple hover:text-white transition">Acceder</a>
+                    <a href="index.html" class="inline-flex items-center justify-center rounded-xl bg-fides-gold px-4 py-2 text-sm font-semibold text-fides-text hover:bg-fides-gold-dark transition">Inicio</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12">
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-fides-purple mb-4">Contacta con nosotros</h1>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">¿Tienes dudas sobre FidesDigital? ¿Necesitas ayuda con el asistente IA? Estamos aquí para ayudarte.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-12">
+            <!-- Formulario de contacto -->
+            <div class="bg-white rounded-2xl shadow-lg p-8">
+                <h2 class="text-2xl font-semibold text-fides-text mb-6">Envíanos un mensaje</h2>
+                <form id="contact-form" class="space-y-6">
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nombre *</label>
+                            <input type="text" name="from_name" required class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-fides-purple focus:border-transparent" placeholder="Tu nombre completo" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                            <input type="email" name="from_email" required class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-fides-purple focus:border-transparent" placeholder="tucorreo@ejemplo.com" />
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Asunto</label>
+                        <select name="subject" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-fides-purple focus:border-transparent">
+                            <option value="">Selecciona un tema</option>
+                            <option value="Consulta general">Consulta general</option>
+                            <option value="Soporte técnico">Soporte técnico</option>
+                            <option value="Planes y precios">Planes y precios</option>
+                            <option value="Sugerencias">Sugerencias</option>
+                            <option value="Colaboración">Colaboración</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Mensaje *</label>
+                        <textarea rows="6" name="message" required class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-fides-purple focus:border-transparent" placeholder="Cuéntanos en qué podemos ayudarte. Sé lo más específico posible para poder darte la mejor respuesta."></textarea>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <input type="checkbox" id="privacy-consent" required class="mt-1 h-4 w-4 text-fides-purple focus:ring-fides-purple border-gray-300 rounded">
+                        <label for="privacy-consent" class="text-sm text-gray-600">
+                            He leído y acepto la <a href="privacidad.html" class="text-fides-purple hover:underline">política de privacidad</a> *
+                        </label>
+                    </div>
+                    <button type="submit" id="submit-btn" class="w-full inline-flex items-center justify-center rounded-xl bg-fides-purple px-6 py-3 font-semibold text-white hover:bg-fides-purple-dark transition">
+                        <span id="btn-text">Enviar mensaje</span>
+                        <span id="btn-loading" class="hidden ml-2">
+                            <svg class="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="m4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </span>
+                    </button>
+                    <div id="success-message" class="success-message">
+                        ¡Mensaje enviado correctamente! Te responderemos en las próximas 24 horas.
+                    </div>
+                    <div id="error-message" class="error-message">
+                        Error al enviar el mensaje. Por favor, inténtalo de nuevo o escríbenos directamente a fidesdigit@gmail.com
+                    </div>
+                </form>
+            </div>
+
+            <!-- Información de contacto -->
+            <div class="space-y-8">
+                <!-- Información directa -->
+                <div class="bg-white rounded-2xl shadow-lg p-8">
+                    <h2 class="text-2xl font-semibold text-fides-text mb-6">Información de contacto</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div class="flex-shrink-0 w-10 h-10 bg-fides-purple/10 rounded-lg flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-fides-purple" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-medium text-fides-text">Email</p>
+                                <a href="mailto:fidesdigit@gmail.com" class="text-fides-purple hover:underline">fidesdigit@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="flex-shrink-0 w-10 h-10 bg-fides-purple/10 rounded-lg flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-fides-purple" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-medium text-fides-text">Ubicación</p>
+                                <p class="text-gray-600">España</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="flex-shrink-0 w-10 h-10 bg-fides-purple/10 rounded-lg flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-fides-purple" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z"/>
+                                    <path d="M12.5 7H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-medium text-fides-text">Horario de respuesta</p>
+                                <p class="text-gray-600">24-48 horas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ rápido -->
+                <div class="bg-white rounded-2xl shadow-lg p-8">
+                    <h2 class="text-2xl font-semibold text-fides-text mb-6">Preguntas frecuentes</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="font-medium text-fides-text mb-2">¿Cómo empiezo a usar FidesDigital?</h3>
+                            <p class="text-gray-600 text-sm">Simplemente haz clic en "Iniciar Asistente" y comienza a hacer tus consultas pastorales.</p>
+                        </div>
+                        <div>
+                            <h3 class="font-medium text-fides-text mb-2">¿Es realmente gratuito?</h3>
+                            <p class="text-gray-600 text-sm">Sí, ofrecemos 20 consultas gratuitas al mes. Para uso intensivo, tenemos planes desde 9€/mes.</p>
+                        </div>
+                        <div>
+                            <h3 class="font-medium text-fides-text mb-2">¿Mis datos están seguros?</h3>
+                            <p class="text-gray-600 text-sm">Absolutamente. Cumplimos con el RGPD y no compartimos información personal con terceros.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA -->
+                <div class="bg-gradient-to-r from-fides-purple to-fides-purple-dark rounded-2xl p-8 text-white text-center">
+                    <h3 class="text-xl font-semibold mb-4">¿Listo para empezar?</h3>
+                    <p class="mb-6 opacity-90">Prueba nuestro asistente IA ahora mismo</p>
+                    <a href="chatbot.html" class="inline-flex items-center justify-center rounded-xl bg-fides-gold px-6 py-3 font-semibold text-fides-text hover:bg-fides-gold-dark transition">
+                        Iniciar Asistente
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-200 bg-white">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-sm text-gray-600">© <span id="year"></span> Fides Digital. Todos los derechos reservados.</p>
+                <nav class="flex items-center gap-6 text-sm">
+                    <!-- Línea 110 -->
+                    <a href="pages/privacidad.html" class="text-fides-purple hover:underline">política de privacidad</a>
+                    
+                    <!-- Líneas 211-212 -->
+                    <a href="pages/privacidad.html" class="hover:text-fides-purple">Privacidad</a>
+                    <a href="pages/cookies.html" class="hover:text-fides-purple">Cookies</a>
+                    <a href="index.html" class="hover:text-fides-purple">Inicio</a>
+                </nav>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Inicializar EmailJS (necesitarás configurar tu cuenta)
+        emailjs.init('YOUR_PUBLIC_KEY');
+        
+        document.getElementById('year').textContent = new Date().getFullYear();
+        
+        // Manejar envío del formulario
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submit-btn');
+            const btnText = document.getElementById('btn-text');
+            const btnLoading = document.getElementById('btn-loading');
+            const successMsg = document.getElementById('success-message');
+            const errorMsg = document.getElementById('error-message');
+            
+            // Mostrar estado de carga
+            submitBtn.disabled = true;
+            btnText.textContent = 'Enviando...';
+            btnLoading.classList.remove('hidden');
+            successMsg.style.display = 'none';
+            errorMsg.style.display = 'none';
+            
+            // Enviar email usando EmailJS
+            emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', this)
+                .then(function(response) {
+                    console.log('SUCCESS!', response.status, response.text);
+                    successMsg.style.display = 'block';
+                    document.getElementById('contact-form').reset();
+                }, function(error) {
+                    console.log('FAILED...', error);
+                    errorMsg.style.display = 'block';
+                })
+                .finally(function() {
+                    // Restaurar estado del botón
+                    submitBtn.disabled = false;
+                    btnText.textContent = 'Enviar mensaje';
+                    btnLoading.classList.add('hidden');
+                });
+        });
+    </script>
+</body>
+</html>

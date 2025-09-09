@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fides Digital — Asistente IA para sacerdotes, seminaristas y laicos</title>
+  <meta name="description" content="Fides Digital: asistente IA para tareas pastorales, homilías, documentos y gestión parroquial. Acceso rápido desde web y móvil." />
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="Fides Digital — Asistente IA para el ministerio" />
+  <meta property="og:description" content="Asistente IA para sacerdotes, seminaristas y laicos comprometidos." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Supabase -->
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase-config.js"></script>
+  
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Paleta y tipografía personalizada
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'fides-purple': '#5B3C88',
+            'fides-purple-dark': '#432B66',
+            'fides-gold': '#C79B36',
+            'fides-gold-dark': '#9E7A29',
+            'fides-bg': '#F7F5FB',
+            'fides-text': '#1F2330'
+          },
+          fontFamily: {
+            display: ["Inter", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Arial", "sans-serif"],
+            body: ["Inter", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Arial", "sans-serif"]
+          },
+          boxShadow: {
+            soft: '0 10px 30px rgba(0,0,0,0.08)'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    .success-message {
+      background-color: #10b981;
+      color: white;
+      padding: 1rem;
+      border-radius: 0.75rem;
+      margin-top: 1rem;
+      display: none;
+    }
+    .error-message {
+      background-color: #ef4444;
+      color: white;
+      padding: 1rem;
+      border-radius: 0.75rem;
+      margin-top: 1rem;
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-fides-bg text-fides-text font-body">
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-gray-200">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between">
+        <a href="#" class="flex items-center gap-3 group">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-fides-purple text-white shadow-soft">
+            <!-- Icono cruz + globo (simple) -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a8 8 0 1 0 6.32 12.9L21 21l-6.1-2.68A8 8 0 0 0 12 2zm1 4v2h2v2h-2v2h-2v-2H9V8h2V6h2z"/></svg>
+          </span>
+          <span class="text-lg font-bold tracking-tight">Fides <span class="text-fides-purple">Digital</span></span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6">
+          <a href="#pricing" class="text-sm font-medium hover:text-fides-purple">Precios</a>
+          <a href="#mission" class="text-sm font-medium hover:text-fides-purple">Misión</a>
+          <a href="#contact" class="text-sm font-medium hover:text-fides-purple">Contacto</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="chatbot.html" class="hidden sm:inline-flex items-center justify-center rounded-xl border border-fides-purple/20 px-4 py-2 text-sm font-semibold text-fides-purple hover:bg-fides-purple hover:text-white transition">Acceder</a>
+          <a href="chatbot.html" class="inline-flex items-center justify-center rounded-xl bg-fides-gold px-4 py-2 text-sm font-semibold text-fides-text hover:bg-fides-gold-dark transition">Iniciar Asistente</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-gradient-to-b from-white to-fides-bg">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-6">
+          <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight tracking-tight text-fides-text">
+            Asistente IA diseñado para el <span class="text-fides-purple">ministerio</span>
+          </h1>
+          <p class="mt-5 text-lg text-gray-700 max-w-prose">
+            Redacta homilías, prepara catequesis, genera documentos y organiza tu día a día pastoral con una IA entrenada para el entorno parroquial.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a href="chatbot.html" class="inline-flex items-center justify-center rounded-xl bg-fides-gold px-6 py-3 text-base font-semibold text-fides-text hover:bg-fides-gold-dark transition shadow-soft">
+              Iniciar Asistente Gratis
+            </a>
+            <a href="#pricing" class="inline-flex items-center justify-center rounded-xl border border-gray-300 px-6 py-3 text-base font-semibold hover:border-fides-purple hover:text-fides-purple transition">
+              Ver planes
+            </a>
+          </div>
+          <div class="mt-6 flex items-center gap-6 text-sm text-gray-600">
+            <div class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor"><path d="M9 12l2 2 4-4 1.5 1.5L11 16l-3.5-3.5L9 12z"/></svg> En español y con enfoque litúrgico</div>
+            <div class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5v3h3v2h-3v3h-2v-3H8V10h3V7h2z"/></svg> Listo en 1 clic</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Precios -->
+  <section id="pricing" class="scroll-mt-24 py-20 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto">
+        <h2 class="text-3xl font-extrabold tracking-tight">Planes sencillos</h2>
+        <p class="mt-3 text-gray-700">Empieza gratis y sube cuando lo necesites. Cancelación en cualquier momento.</p>
+      </div>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 max-w-4xl mx-auto">
+        <!-- Plan Gratis -->
+        <div class="rounded-2xl border border-gray-200 bg-fides-bg p-6 shadow-soft">
+          <h3 class="text-lg font-semibold">Gratuito</h3>
+          <p class="mt-2 text-sm text-gray-600">Para probar el asistente.</p>
+          <div class="mt-4 text-3xl font-extrabold">0€</div>
+          <ul class="mt-4 space-y-2 text-sm text-gray-700">
+            <li>• 20 consultas/mes</li>
+            <li>• Plantillas básicas</li>
+            <li>• Acceso web</li>
+          </ul>
+          <a href="chatbot.html" class="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-white px-4 py-2 font-semibold border border-gray-300 hover:border-fides-purple hover:text-fides-purple transition">Empezar</a>
+        </div>
+        <!-- Plan Premium -->
+        <div class="rounded-2xl border-2 border-fides-purple bg-white p-6 shadow-soft">
+          <div class="inline-flex items-center gap-2 rounded-full bg-fides-purple/10 px-3 py-1 text-xs font-semibold text-fides-purple">Próximamente</div>
+          <h3 class="mt-3 text-lg font-semibold">Premium</h3>
+          <p class="mt-2 text-sm text-gray-600">Para el día a día pastoral.</p>
+          <div class="mt-4 text-3xl font-extrabold">4.99€<span class="text-base font-semibold text-gray-600">/mes</span></div>
+          <ul class="mt-4 space-y-2 text-sm text-gray-700">
+            <li>• Consultas ilimitadas razonables</li>
+            <li>• Plantillas pro y bibliografía</li>
+            <li>• Soporte prioritario por email</li>
+          </ul>
+          <button disabled class="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-gray-300 px-4 py-2 font-semibold text-gray-500 cursor-not-allowed transition">Próximamente</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Misión -->
+  <section id="mission" class="scroll-mt-24 py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-2 items-center">
+        <div>
+          <h2 class="text-3xl font-extrabold tracking-tight">Nuestra misión</h2>
+          <p class="mt-4 text-lg text-gray-700">Ayudar a la evangelización y a la vida parroquial con una IA útil, prudente y fiel al contexto eclesial. Herramientas que ahorran tiempo sin perder el tono pastoral.</p>
+          <ul class="mt-6 space-y-3 text-gray-700">
+            <li class="flex items-start gap-3"><span class="mt-1 inline-flex h-6 w-6 items-center justify-center rounded-full bg-fides-purple/10 text-fides-purple"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4 1.5 1.5L11 16l-3.5-3.5L9 12z"/></svg></span> Respeto por la liturgia y el magisterio.</li>
+            <li class="flex items-start gap-3"><span class="mt-1 inline-flex h-6 w-6 items-center justify-center rounded-full bg-fides-purple/10 text-fides-purple"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4 1.5 1.5L11 16l-3.5-3.5L9 12z"/></svg></span> Privacidad y confidencialidad pastoral.</li>
+            <li class="flex items-start gap-3"><span class="mt-1 inline-flex h-6 w-6 items-center justify-center rounded-full bg-fides-purple/10 text-fides-purple"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M9 12l2 2 4-4 1.5 1.5L11 16l-3.5-3.5L9 12z"/></svg></span> Sencillez: soluciones en 1–2 clics.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contact" class="scroll-mt-24 py-20 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl font-extrabold tracking-tight">Contacto</h2>
+        <p class="mt-3 text-gray-700">¿Dudas o propuestas? Escríbenos y te respondemos.</p>
+      </div>
+      <form id="contact-form" class="mt-8 grid gap-6 sm:max-w-xl">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="text-sm font-medium">Nombre</label>
+            <input type="text" name="from_name" required class="mt-1 w-full rounded-xl border border-gray-300 bg-white px-4 py-2 focus:outline-none focus:ring-2 focus:ring-fides-purple" placeholder="Tu nombre" />
+          </div>
+          <div>
+            <label class="text-sm font-medium">Email</label>
+            <input type="email" name="from_email" required class="mt-1 w-full rounded-xl border border-gray-300 bg-white px-4 py-2 focus:outline-none focus:ring-2 focus:ring-fides-purple" placeholder="tucorreo@ejemplo.com" />
+          </div>
+        </div>
+        <div>
+          <label class="text-sm font-medium">Mensaje</label>
+          <textarea rows="4" name="message" required class="mt-1 w-full rounded-xl border border-gray-300 bg-white px-4 py-2 focus:outline-none focus:ring-2 focus:ring-fides-purple" placeholder="Cuéntanos en qué podemos ayudarte"></textarea>
+        </div>
+        <button type="submit" id="submit-btn" class="inline-flex items-center justify-center rounded-xl bg-fides-purple px-6 py-3 font-semibold text-white hover:bg-fides-purple-dark transition w-full sm:w-auto">
+          <span id="btn-text">Enviar</span>
+          <span id="btn-loading" class="hidden ml-2">
+            <svg class="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="m4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+          </span>
+        </button>
+        <div id="success-message" class="success-message">
+          ¡Mensaje enviado correctamente! Te responderemos pronto.
+        </div>
+        <div id="error-message" class="error-message">
+          Error al enviar el mensaje. Por favor, inténtalo de nuevo.
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-fides-purple text-white py-8">
+      <div class="container mx-auto px-6">
+          <div class="flex flex-col md:flex-row justify-between items-center">
+              <div class="text-center md:text-left mb-4 md:mb-0">
+                  <p class="text-sm opacity-70">&copy; <span id="current-year"></span> FidesDigital. Todos los derechos reservados.</p>
+              </div>
+              <div class="flex space-x-6 text-sm">
+                  <a href="privacidad.html" class="hover:text-fides-purple">Privacidad</a>
+                  <a href="cookies.html" class="hover:text-fides-purple">Cookies</a>
+                  <a href="contacto.html" class="hover:text-fides-purple">Contacto</a>
+              </div>
+          </div>
+      </div>
+  </footer>
+
+  <script>
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+    
+    // Manejar envío del formulario con Supabase
+    document.getElementById('contact-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const submitBtn = document.getElementById('submit-btn');
+      const btnText = document.getElementById('btn-text');
+      const btnLoading = document.getElementById('btn-loading');
+      const successMsg = document.getElementById('success-message');
+      const errorMsg = document.getElementById('error-message');
+      
+      // Mostrar estado de carga
+      submitBtn.disabled = true;
+      btnText.textContent = 'Enviando...';
+      btnLoading.classList.remove('hidden');
+      successMsg.style.display = 'none';
+      errorMsg.style.display = 'none';
+      
+      try {
+        // Obtener datos del formulario
+        const formData = new FormData(this);
+        const contactData = {
+          name: formData.get('from_name'),
+          email: formData.get('from_email'),
+          message: formData.get('message')
+        };
+        
+        // Enviar a Supabase usando la función del config
+        const result = await saveContactMessage(contactData.name, contactData.email, contactData.message);
+        
+        if (result.success) {
+          console.log('SUCCESS!', result.data);
+          successMsg.style.display = 'block';
+          document.getElementById('contact-form').reset();
+        } else {
+          throw new Error(result.error);
+        }
+      } catch (error) {
+        console.log('FAILED...', error);
+        errorMsg.style.display = 'block';
+      } finally {
+        // Restaurar estado del botón
+        submitBtn.disabled = false;
+        btnText.textContent = 'Enviar';
+        btnLoading.classList.add('hidden');
+      }
+    });
+  </script>
+  
+  <!-- Script de autenticación -->
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>
